@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobil & PC Doktor Brno | Rychlá oprava mobilů a počítačů</title>
+    <meta name="description" content="Rychlá oprava mobilů, notebooků a PC v Brně – Rázusova. Výměna displeje, baterie, diagnostika zdarma. 98 % oprav do 24 hodin + 2 roky záruka. Tel: 704 769 721">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap');
+       
+        :root {
+            --primary: #00f5ff;
+        }
+       
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+       
+        .logo-font {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        .hero-bg {
+            background: linear-gradient(135deg, #0a0f1c 0%, #1a2338 100%);
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 30% 20%, rgba(0, 245, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 80%, rgba(0, 245, 255, 0.12) 0%, transparent 50%);
+            animation: pulse 15s ease infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        .service-card {
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+       
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 25px 50px -12px rgb(0 245 255 / 0.25);
+        }
+        .neon-text {
+            text-shadow: 0 0 15px #00f5ff,
+                         0 0 30px #00f5ff;
+        }
+        .stat-number {
+            font-variant-numeric: tabular-nums;
+        }
+        .floating {
+            animation: float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-white overflow-x-hidden">
+
+    <!-- NAVBAR -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-zinc-950/80 backdrop-blur-xl border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 bg-cyan-400 rounded-2xl flex items-center justify-center shadow-[0_0_25px_#00f5ff] flex-shrink-0">
+                    <span class="text-3xl">🛠️</span>
+                </div>
+                <div>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter neon-text">Mobil & PC</span>
+                    <span class="logo-font text-3xl font-semibold tracking-tighter text-cyan-400">Doktor</span>
+                </div>
+            </div>
+            <div class="hidden md:flex items-center gap-9 text-lg font-medium">
+                <a href="#domu" class="hover:text-cyan-400 transition-colors">Domů</a>
+                <a href="#sluzby" class="hover:text-cyan-400 transition-colors">Služby</a>
+                <a href="#jak" class="hover:text-cyan-400 transition-colors">Jak to funguje</a>
+                <a href="#recenze" class="hover:text-cyan-400 transition-colors">Recenze</a>
+                <a href="#kontakt" class="hover:text-cyan-400 transition-colors">Kontakt</a>
+            </div>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-3xl w-12 h-12 flex items-center justify-center">
+                <i class="fa-solid fa-bars" id="menu-icon"></i>
+            </button>
+            <a href="#kontakt" class="hidden md:block bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-semibold px-8 py-3.5 rounded-3xl text-lg transition-all active:scale-95">
+                Objednat opravu
+            </a>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-zinc-950 border-t border-white/10 px-6 py-8">
+            <div class="flex flex-col gap-6 text-2xl font-medium">
+                <a href="#domu" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Domů</a>
+                <a href="#sluzby" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Služby</a>
+                <a href="#jak" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Jak to funguje</a>
+                <a href="#recenze" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Recenze</a>
+                <a href="#kontakt" onclick="toggleMobileMenu()" class="hover:text-cyan-400">Kontakt</a>
+                <a href="#kontakt" onclick="toggleMobileMenu()" class="bg-cyan-400 text-zinc-950 py-5 text-center rounded-3xl font-bold text-xl mt-6">
+                    Objednat opravu hned teď
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header id="domu" class="hero-bg min-h-screen flex items-center pt-20">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8" data-aos="fade-right">
+                <div class="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md px-6 py-3 rounded-3xl text-sm font-medium">
+                    <div class="w-3 h-3 bg-emerald-400 rounded-full animate-pulse"></div>
+                    Otevřeno dnes 8:00–19:00
+                </div>
+               
+                <h1 class="text-6xl md:text-7xl font-bold leading-none tracking-tighter">
+                    Váš <span class="text-cyan-400 neon-text">Doktor</span><br>
+                    pro mobily<br>a počítače
+                </h1>
+               
+                <p class="text-2xl text-zinc-400 max-w-lg">
+                    Rychlá, spolehlivá a cenově férová oprava v Brně.<br>
+                    98 % zařízení opravíme do 24 hodin.
+                </p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#kontakt" class="bg-cyan-400 hover:bg-cyan-300 text-zinc-950 font-semibold text-xl px-10 py-5 rounded-3xl transition-all active:scale-95 flex items-center gap-3">
+                        <i class="fa-solid fa-wrench"></i>
+                        Objednat opravu
+                    </a>
+                    <a href="#sluzby" class="border border-white/30 hover:border-cyan-400 font-semibold text-xl px-10 py-5 rounded-3xl transition-all">
+                        Podívejte se na služby
+                    </a>
+                </div>
+                <div class="flex items-center gap-8 pt-8 border-t border-white/10">
+                    <div>
+                        <div class="flex text-amber-400 text-2xl">★★★★★</div>
+                        <p class="text-xs text-zinc-400">4.98 / 5 (327 recenzí)</p>
+                    </div>
+                    <div class="h-8 w-px bg-white/20"></div>
+                    <div class="text-sm">
+                        <span class="block text-emerald-400 font-semibold">2 roky záruka</span>
+                        <span class="text-zinc-400">na všechny opravy</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative flex justify-center items-center" data-aos="fade-left">
+                <div class="relative">
+                    <div class="absolute -left-12 top-12 w-48 bg-zinc-900 border-4 border-cyan-400 rounded-3xl shadow-2xl floating" style="animation-delay: 0s">
+                        <img src="https://picsum.photos/id/1015/400/800" alt="iPhone" class="rounded-3xl">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent rounded-3xl flex items-end p-4">
+                            <div class="text-cyan-400 text-xs font-mono">Opraveno za 47 minut</div>
+                        </div>
+                    </div>
+                   
+                    <div class="w-96 bg-zinc-900 rounded-3xl border-8 border-white/10 shadow-2xl overflow-hidden relative z-10">
+                        <div class="bg-zinc-800 h-10 flex items-center px-4 gap-2">
+                            <div class="w-3 h-3 bg-red-500 rounded-full"></div>
+                            <div class="w-3 h-3 bg-amber-400 rounded-full"></div>
+                            <div class="w-3 h-3 bg-emerald-400 rounded-full"></div>
+                        </div>
+                        <img src="https://picsum.photos/id/201/800/600" alt="Opravený MacBook" class="w-full">
+                        <div class="absolute bottom-6 left-6 right-6 bg-black/70 backdrop-blur-md rounded-2xl p-4 text-center">
+                            <div class="text-emerald-400 font-semibold text-sm flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-check-circle"></i>
+                                HOTOVO – funguje jako nové!
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="absolute -right-10 bottom-20 bg-zinc-900 rounded-2xl p-5 shadow-2xl flex flex-col gap-3 floating" style="animation-delay: 1.2s">
+                        <div class="flex gap-3 text-4xl">
+                            <i class="fa-solid fa-screwdriver text-cyan-400"></i>
+                            <i class="fa-solid fa-microchip text-pink-400"></i>
+                        </div>
+                        <p class="text-xs text-center text-zinc-400">Nástroje<br>profesionála</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="absolute bottom-10 left-1/2 flex flex-col items-center gap-2 text-xs tracking-widest">
+            <span class="animate-bounce">SCROLL</span>
+            <i class="fa-solid fa-chevron-down text-cyan-400"></i>
+        </div>
+    </header>
+
+    <!-- SLUŽBY -->
+    <section id="sluzby" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-cyan-400/10 text-cyan-400 px-5 py-2 rounded-3xl text-sm font-semibold mb-4">
+                    <i class="fa-solid fa-bolt"></i>
+                    CO OPRAVUJEME
+                </div>
+                <h2 class="text-5xl font-bold tracking-tighter">Naše služby</h2>
+                <p class="mt-4 text-zinc-400 text-xl max-w-md mx-auto">Od výměny baterie po složité opravy desky</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div onclick="openServiceModal(0)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group">
+                    <div class="w-16 h-16 bg-orange-400/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">📱</div>
+                    <h3 class="text-3xl font-semibold mb-3">Oprava mobilů</h3>
+                    <p class="text-zinc-400 mb-8">iPhone, Samsung, Xiaomi, Huawei… Výměna displeje, baterie, nabíjecího konektoru.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-zinc-400">od</span>
+                            <span class="text-4xl font-bold text-cyan-400">890 Kč</span>
+                        </div>
+                        <button class="text-cyan-400 group-hover:text-white transition-colors">Detail →</button>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div onclick="openServiceModal(1)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group">
+                    <div class="w-16 h-16 bg-blue-400/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">💻</div>
+                    <h3 class="text-3xl font-semibold mb-3">Oprava notebooků</h3>
+                    <p class="text-zinc-400 mb-8">MacBook, Dell, HP, Lenovo. Přehřívání, výměna klávesnice, SSD upgrade.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-zinc-400">od</span>
+                            <span class="text-4xl font-bold text-cyan-400">1 290 Kč</span>
+                        </div>
+                        <button class="text-cyan-400 group-hover:text-white transition-colors">Detail →</button>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div onclick="openServiceModal(2)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group">
+                    <div class="w-16 h-16 bg-purple-400/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">🖥️</div>
+                    <h3 class="text-3xl font-semibold mb-3">Oprava PC & desktopů</h3>
+                    <p class="text-zinc-400 mb-8">Výměna grafické karty, zdroje, RAM, čištění prachu, instalace Windows.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-zinc-400">od</span>
+                            <span class="text-4xl font-bold text-cyan-400">790 Kč</span>
+                        </div>
+                        <button class="text-cyan-400 group-hover:text-white transition-colors">Detail →</button>
+                    </div>
+                </div>
+                <!-- Card 4 -->
+                <div onclick="openServiceModal(3)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group">
+                    <div class="w-16 h-16 bg-pink-400/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">📟</div>
+                    <h3 class="text-3xl font-semibold mb-3">Oprava tabletů</h3>
+                    <p class="text-zinc-400 mb-8">iPad, Samsung Galaxy Tab, Lenovo. Výměna displeje a baterie.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-zinc-400">od</span>
+                            <span class="text-4xl font-bold text-cyan-400">1 090 Kč</span>
+                        </div>
+                        <button class="text-cyan-400 group-hover:text-white transition-colors">Detail →</button>
+                    </div>
+                </div>
+                <!-- Card 5 -->
+                <div onclick="openServiceModal(4)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group">
+                    <div class="w-16 h-16 bg-lime-400/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">🎮</div>
+                    <h3 class="text-3xl font-semibold mb-3">Herní konzole</h3>
+                    <p class="text-zinc-400 mb-8">PlayStation, Xbox, Nintendo. Oprava HDMI portu, čtení disků, YLOD.</p>
+                    <div class="flex justify-between items-end">
+                        <div>
+                            <span class="text-xs text-zinc-400">od</span>
+                            <span class="text-4xl font-bold text-cyan-400">1 490 Kč</span>
+                        </div>
+                        <button class="text-cyan-400 group-hover:text-white transition-colors">Detail →</button>
+                    </div>
+                </div>
+                <!-- Card 6 -->
+                <div onclick="openServiceModal(5)" class="service-card bg-zinc-800 rounded-3xl p-8 cursor-pointer group border border-dashed border-cyan-400/30 hover:border-cyan-400">
+                    <div class="w-16 h-16 bg-white/10 rounded-2xl flex items-center justify-center text-5xl mb-8 group-hover:scale-110 transition-transform">🔧</div>
+                    <h3 class="text-3xl font-semibold mb-3">Ostatní elektronika</h3>
+                    <p class="text-zinc-400 mb-8">Chytré hodinky, sluchátka, drony, fotoaparáty, TV a další.</p>
+                    <div class="text-cyan-400 font-semibold text-lg">Zeptejte se na cenu →</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="py-20 bg-black">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-12">
+            <div class="text-center" data-aos="fade-up">
+                <div id="stat1" class="stat-number text-7xl font-bold text-cyan-400">0</div>
+                <div class="text-zinc-400 mt-2">opravených zařízení</div>
+            </div>
+            <div class="text-center" data-aos="fade-up" data-aos-delay="100">
+                <div id="stat2" class="stat-number text-7xl font-bold text-cyan-400">0</div>
+                <div class="text-zinc-400 mt-2">% spokojených zákazníků</div>
+            </div>
+            <div class="text-center" data-aos="fade-up" data-aos-delay="200">
+                <div id="stat3" class="stat-number text-7xl font-bold text-cyan-400">0</div>
+                <div class="text-zinc-400 mt-2">průměrná doba opravy</div>
+            </div>
+            <div class="text-center" data-aos="fade-up" data-aos-delay="300">
+                <div id="stat4" class="stat-number text-7xl font-bold text-cyan-400">0</div>
+                <div class="text-zinc-400 mt-2">let na trhu</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- JAK TO FUNGUJE -->
+    <section id="jak" class="py-24 bg-zinc-950">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5" data-aos="fade-right">
+                    <h2 class="text-5xl font-bold tracking-tighter leading-none">Oprava za 4 jednoduché kroky</h2>
+                    <p class="mt-6 text-zinc-400 text-xl">Od prvního kontaktu až po vrácení funkčního zařízení</p>
+                </div>
+               
+                <div class="md:col-span-7 space-y-12">
+                    <div class="flex gap-8" data-aos="fade-up">
+                        <div class="w-12 h-12 bg-cyan-400 text-zinc-950 rounded-2xl flex items-center justify-center text-3xl font-bold shrink-0">1</div>
+                        <div>
+                            <h4 class="text-2xl font-semibold">Zavolejte nebo napište</h4>
+                            <p class="text-zinc-400">Popište problém a domluvíme si termín (ihned nebo do 2 hodin).</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8" data-aos="fade-up" data-aos-delay="150">
+                        <div class="w-12 h-12 bg-cyan-400 text-zinc-950 rounded-2xl flex items-center justify-center text-3xl font-bold shrink-0">2</div>
+                        <div>
+                            <h4 class="text-2xl font-semibold">Přivezete zařízení</h4>
+                            <p class="text-zinc-400">Nebo využijte naši kurýrní službu zdarma v Brně a okolí.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8" data-aos="fade-up" data-aos-delay="300">
+                        <div class="w-12 h-12 bg-cyan-400 text-zinc-950 rounded-2xl flex items-center justify-center text-3xl font-bold shrink-0">3</div>
+                        <div>
+                            <h4 class="text-2xl font-semibold">Diagnostika + oprava</h4>
+                            <p class="text-zinc-400">Transparentní cena předem. Oprava během několika hodin.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-8" data-aos="fade-up" data-aos-delay="450">
+                        <div class="w-12 h-12 bg-cyan-400 text-zinc-950 rounded-2xl flex items-center justify-center text-3xl font-bold shrink-0">4</div>
+                        <div>
+                            <h4 class="text-2xl font-semibold">Hotovo! Platba a záruka</h4>
+                            <p class="text-zinc-400">Platíte až po úspěšné opravě. Záruka 24 měsíců.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RECENZE -->
+    <section id="recenze" class="py-24 bg-zinc-900">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="text-5xl font-bold tracking-tighter">Co říkají naši zákazníci</h2>
+            </div>
+           
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-zinc-800 rounded-3xl p-8" data-aos="fade-up">
+                    <div class="flex text-amber-400 mb-6">★★★★★</div>
+                    <p class="text-lg">"Můj MacBook měl mrtvý displej. Za 4 hodiny byl opravený a funguje lépe než nový. Doporučuji!"</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Petr Novák</div>
+                            <div class="text-xs text-zinc-400">Brno • 12. 3. 2026</div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="bg-zinc-800 rounded-3xl p-8" data-aos="fade-up" data-aos-delay="150">
+                    <div class="flex text-amber-400 mb-6">★★★★☆</div>
+                    <p class="text-lg">"Baterie v Samsungu vydržela jen 2 hodiny. Vyměnili ji za 40 minut za skvělou cenu. Super komunikace."</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Lucie Kovářová</div>
+                            <div class="text-xs text-zinc-400">Brno • 10. 3. 2026</div>
+                        </div>
+                    </div>
+                </div>
+               
+                <div class="bg-zinc-800 rounded-3xl p-8" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex text-amber-400 mb-6">★★★★★</div>
+                    <p class="text-lg">"Opravili mi Xbox One po 3 letech intenzivního hraní. Teď běží jako nový. Děkuji!"</p>
+                    <div class="mt-10 flex items-center gap-4">
+                        <div class="w-12 h-12 bg-zinc-700 rounded-2xl"></div>
+                        <div>
+                            <div class="font-semibold">Martin Svoboda</div>
+                            <div class="text-xs text-zinc-400">Brno • 8. 3. 2026</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT -->
+    <section id="kontakt" class="py-24 bg-black">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-12 gap-16">
+                <div class="md:col-span-7" data-aos="fade-right">
+                    <h2 class="text-5xl font-bold tracking-tighter mb-8">Napište nám nebo zavolejte</h2>
+                   
+                    <form action="mailto:mobil&pcdoktor@gmail.com" method="post" enctype="text/plain" class="space-y-8">
+                        <div class="grid grid-cols-2 gap-6">
+                            <input type="text" name="Jméno" placeholder="Jméno a příjmení *" required
+                                   class="bg-zinc-900 border border-white/20 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                            <input type="tel" name="Telefon" placeholder="Telefon *" required
+                                   class="bg-zinc-900 border border-white/20 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none">
+                        </div>
+                       
+                        <input type="email" name="E-mail" placeholder="E-mail"
+                               class="bg-zinc-900 border border-white/20 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none w-full">
+                       
+                        <select name="Zařízení" required
+                                class="bg-zinc-900 border border-white/20 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none w-full">
+                            <option value="">Vyberte zařízení *</option>
+                            <option>Mobil / Smartphone</option>
+                            <option>Notebook / MacBook</option>
+                            <option>Desktop PC</option>
+                            <option>Tablet</option>
+                            <option>Herní konzole</option>
+                            <option>Ostatní</option>
+                        </select>
+                       
+                        <textarea name="Zpráva" rows="5" placeholder="Popište problém (např. „displej se nerozsvítí“) *" required
+                                  class="bg-zinc-900 border border-white/20 focus:border-cyan-400 rounded-3xl px-8 py-6 text-lg outline-none w-full resize-none"></textarea>
+                       
+                        <button type="submit"
+                                class="w-full bg-gradient-to-r from-cyan-400 to-pink-400 hover:brightness-110 text-zinc-950 font-bold text-2xl py-7 rounded-3xl transition-all active:scale-[0.985]">
+                            ODESLAT POŽADAVEK
+                        </button>
+                    </form>
+                </div>
+               
+                <div class="md:col-span-5 bg-zinc-900 rounded-3xl p-12 flex flex-col justify-between" data-aos="fade-left">
+                    <div>
+                        <div class="flex items-center gap-4 mb-12">
+                            <i class="fa-solid fa-phone text-5xl text-cyan-400"></i>
+                            <div>
+                                <div class="text-4xl font-semibold"><a href="tel:+420704769721" class="hover:text-cyan-300 transition-colors">704 769 721</a></div>
+                                <div class="text-emerald-400 text-sm">Nonstop linka 8–20 h</div>
+                            </div>
+                        </div>
+                       
+                        <div class="space-y-8">
+                            <div class="flex gap-5">
+                                <i class="fa-solid fa-location-dot text-3xl text-zinc-400 mt-1"></i>
+                                <div>
+                                    <div class="font-medium">Brno – Rázusova</div>
+                                    <div class="text-zinc-400">Rázusova 620/16</div>
+                                </div>
+                            </div>
+                            <div class="flex gap-5">
+                                <i class="fa-solid fa-clock text-3xl text-zinc-400 mt-1"></i>
+                                <div>
+                                    <div class="font-medium">Otevírací doba</div>
+                                    <div class="text-zinc-400">Po–Pá 8:00–19:00<br>Sobota 9:00–14:00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="mt-auto pt-12 border-t border-white/10">
+                        <p class="text-sm text-zinc-400">Nebo nás navštivte přímo v naší dílně.<br>
+                        Parkování zdarma před budovou.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 border-t border-white/10 py-16">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div>
+                <div class="flex items-center gap-3 mb-6">
+                    <div class="w-10 h-10 bg-cyan-400 rounded-2xl flex items-center justify-center text-4xl">🛠️</div>
+                    <span class="logo-font text-4xl font-bold tracking-tighter">Mobil & PC Doktor</span>
+                </div>
+                <p class="text-zinc-400 text-sm">© 2026 Mobil & PC Doktor<br>Všechna práva vyhrazena.</p>
+            </div>
+           
+            <div>
+                <div class="font-semibold mb-6">Rychlé odkazy</div>
+                <div class="space-y-3 text-sm text-zinc-400">
+                    <a href="#sluzby" class="block hover:text-white">Služby</a>
+                    <a href="#jak" class="block hover:text-white">Jak to funguje</a>
+                    <a href="#recenze" class="block hover:text-white">Recenze</a>
+                </div>
+            </div>
+           
+            <div>
+                <div class="font-semibold mb-6">Kontakt</div>
+                <div class="space-y-3 text-sm text-zinc-400">
+                    <div><a href="tel:+420704769721" class="hover:text-white">704 769 721</a></div>
+                    <div><a href="mailto:mobil&pcdoktor@gmail.com" class="hover:text-white">mobil&pcdoktor@gmail.com</a></div>
+                    <div>Rázusova 620/16<br>Brno</div>
+                </div>
+            </div>
+           
+            <div class="text-right md:text-left">
+                <div class="text-xs text-zinc-500">Vyrobeno s ❤️ pro rychlé opravy</div>
+                <div onclick="window.scrollTo({top:0, behavior:'smooth'})"
+                     class="mt-8 inline-flex items-center gap-2 text-cyan-400 cursor-pointer hover:text-white">
+                    <span>Zpět nahoru</span>
+                    <i class="fa-solid fa-arrow-up"></i>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SERVICE MODAL -->
+    <div id="service-modal" class="hidden fixed inset-0 bg-black/80 flex items-center justify-center z-[999]">
+        <div onclick="event.stopImmediatePropagation()" class="bg-zinc-900 max-w-lg w-full mx-4 rounded-3xl p-10 relative">
+            <button onclick="closeServiceModal()" class="absolute top-6 right-6 text-4xl text-zinc-400 hover:text-white">×</button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, duration: 900, easing: 'ease-out-cubic' });
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.replace('fa-bars', 'fa-xmark');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.replace('fa-xmark', 'fa-bars');
+            }
+        }
+
+        const services = [
+            { title: "Oprava mobilů", emoji: "📱", price: "od 890 Kč", text: "Výměna displeje, baterie, nabíjecího konektoru, fotoaparátu, oprava vodou poškozených telefonů. Pracujeme se všemi značkami." },
+            { title: "Oprava notebooků", emoji: "💻", price: "od 1 290 Kč", text: "Přehřívání, výměna klávesnice, SSD/HDD upgrade, výměna displeje, oprava DC konektoru, instalace Windows." },
+            { title: "Oprava desktop PC", emoji: "🖥️", price: "od 790 Kč", text: "Čištění, výměna grafické karty, zdroje, RAM, motherboard. Instalace nových komponentů a optimalizace." },
+            { title: "Oprava tabletů", emoji: "📟", price: "od 1 090 Kč", text: "iPad, Samsung, Lenovo, Huawei. Výměna baterie, displeje, oprava dotykové vrstvy." },
+            { title: "Herní konzole", emoji: "🎮", price: "od 1 490 Kč", text: "PlayStation 4/5, Xbox Series, Nintendo Switch. Oprava HDMI, ventilátorů, čtení disků." },
+            { title: "Ostatní elektronika", emoji: "🔧", price: "na dotaz", text: "Chytré hodinky, AirPods, drony, fotoaparáty, televizory, elektrokola a další zařízení." }
+        ];
+
+        function openServiceModal(index) {
+            const modal = document.getElementById('service-modal');
+            const content = document.getElementById('modal-content');
+            content.innerHTML = `
+                <div class="text-center mb-8">
+                    <div class="text-7xl mb-4">${services[index].emoji}</div>
+                    <h3 class="text-4xl font-bold">${services[index].title}</h3>
+                    <div class="text-cyan-400 text-2xl font-semibold mt-1">${services[index].price}</div>
+                </div>
+                <p class="text-zinc-300 leading-relaxed text-lg">${services[index].text}</p>
+                <div class="mt-12 flex gap-4">
+                    <button onclick="closeServiceModal(); document.getElementById('kontakt').scrollIntoView({behavior:'smooth'})"
+                            class="flex-1 bg-cyan-400 text-zinc-950 font-bold py-6 rounded-3xl text-xl">
+                        Objednat tuto opravu
+                    </button>
+                </div>
+            `;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeServiceModal() {
+            const modal = document.getElementById('service-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function animateCounters() {
+            const counters = [
+                { id: 'stat1', target: 12480, suffix: '' },
+                { id: 'stat2', target: 98, suffix: '' },
+                { id: 'stat3', target: 4, suffix: 'h' },
+                { id: 'stat4', target: 7, suffix: '' }
+            ];
+            counters.forEach(counter => {
+                const el = document.getElementById(counter.id);
+                let start = 0;
+                const duration = 2200;
+                const increment = Math.ceil(counter.target / (duration / 16));
+                function update() {
+                    start += increment;
+                    if (start >= counter.target) {
+                        el.textContent = counter.target + counter.suffix;
+                    } else {
+                        el.textContent = start + counter.suffix;
+                        requestAnimationFrame(update);
+                    }
+                }
+                update();
+            });
+        }
+
+        // Keyboard escape + click outside
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "Escape") {
+                const modal = document.getElementById('service-modal');
+                if (!modal.classList.contains('hidden')) closeServiceModal();
+            }
+        });
+        document.getElementById('service-modal').addEventListener('click', function(e) {
+            if (e.target.id === 'service-modal') closeServiceModal();
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                if (this.getAttribute('href') === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        window.onload = function() {
+            animateCounters();
+            console.log('%c✅ Webová stránka načtena! Brno verze – vše hotovo.', 'color:#00f5ff; font-size:13px');
+        };
+    </script>
+</body>
+</html>
